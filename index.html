@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Che tipo di viaggiatore sei?</title>
+<meta name="claude:search" content="Test di personalità a tappe che scopre il tuo stile di viaggio tramite l'enneagramma. Si scelgono due paragrafi d'istinto, si ottiene uno dei nove profili di viaggiatore e lo si verifica dando un voto da 1 a 5 a quindici affermazioni. Grafica da posta aerea blu e arancione con bussola a nove punte e carta d'imbarco finale. Quiz, personality test, enneagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: caldo, curioso, da compagno di viaggio; mai clinico
+   IDEA: busta di posta aerea + passaporto timbrato: ogni fase è un timbro
+   PICTURE: bussola a nove punte (enneagramma) che si accende sul tuo tipo
+   COLOUR and TYPE: bianco carta, blu ViaggioVero #003066, arancione Questione di Impermanenza #F2913A; Archivo + Source Sans 3
+   LAYOUT: una colonna calma per il test, bordo a strisce rosso/blu, risultato come carta d'imbarco */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161f);--ink:light-dark(#18202e,#eef1f6);--soft:light-dark(#5a6475,#a7b0c0);--blue:light-dark(#003066,#8fb3e6);--fill:light-dark(#003066,#1d4c8c);--red:#F2913A;--onorg:#003066;--card:light-dark(#f3f6fb,#1b2130);--line:light-dark(#d9e0ec,#2c3446)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:880px;margin:0 auto}
+.air{height:10px;background:repeating-linear-gradient(-45deg,var(--red) 0 18px,var(--bg) 18px 26px,var(--blue) 26px 44px,var(--bg) 44px 52px)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="air"></div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
+.hero p{color:var(--soft);max-width:34em;margin:14px 0 0}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.steps li{border:1.5px solid var(--line);border-radius:99px;padding:5px 14px;font-size:14px;color:var(--soft)}
+.steps li.on{border-color:var(--blue);color:var(--blue);font-weight:600}
+.steps li.done{background:var(--fill);border-color:var(--fill);color:#fff}
+.compass{aspect-ratio:1;width:100%;max-width:360px;justify-self:center}
+.compass text{font:700 15px Archivo,sans-serif;fill:var(--ink)}
+.compass .pt{fill:var(--card);stroke:var(--line);stroke-width:2;transition:fill .5s,stroke .5s}
+.compass .pt.hit{fill:var(--red);stroke:var(--red)}
+.compass .pt.hit+text{fill:var(--onorg)}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.compass{max-width:240px;order:-1}}
+</style>
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Che tipo di viaggiatore sei?</h1>
+      <p>Un piccolo viaggio dentro di te, in tre tappe: una scelta d'istinto, il tuo profilo di viaggiatore e una verifica per confermarlo. Ci vogliono circa 8 minuti.</p>
+      <ol class="steps" id="steps">
+        <li data-s="1">1 · Scelta istintiva</li>
+        <li data-s="2">2 · Il tuo profilo</li>
+        <li data-s="3">3 · Verifica</li>
+      </ol>
+    </div>
+    <svg class="compass" id="compass" viewBox="0 0 300 300" role="img" aria-label="Bussola a nove punte dell'enneagramma"></svg>
+  </div>
+</header>
+
+<style>
+.panel{background:var(--card);border-radius:18px;padding:clamp(20px,3.5vw,40px)}
+.panel h2{font-size:clamp(26px,3.6vw,34px);font-weight:800}
+.lead{color:var(--soft);margin:10px 0 24px}
+.grp{margin-top:28px}
+.grp h3{font-size:15px;color:var(--blue);font-weight:700;margin-bottom:12px}
+.opt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px;transition:border-color .2s,transform .2s}
+.opt:hover{border-color:var(--blue)}
+.opt .l{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px dashed var(--soft);font:800 18px Archivo,sans-serif;color:var(--soft)}
+.opt[aria-pressed=true]{border-color:var(--red)}
+.opt[aria-pressed=true] .l{background:var(--red);border:2px solid var(--red);color:var(--onorg);transform:rotate(-8deg)}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:99px;border:0;background:var(--fill);color:#fff;font-weight:600;text-decoration:none}
+.cta[disabled]{opacity:.4;cursor:not-allowed}
+.ghost{background:none;border:2px solid var(--line);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.hint{font-size:14px;color:var(--soft)}
+.hide{display:none!important}
+</style>
+<main class="band" style="padding-top:0">
+<div class="wrap">
+
+<section class="panel" id="p1" aria-labelledby="h1t">
+  <h2 id="h1t">Fase 1 · La scelta istintiva</h2>
+  <p class="lead">Leggi i due gruppi. Per ognuno scegli <strong>un solo paragrafo</strong>: quello che descrive meglio il tuo modo di essere nella vita, e quindi anche in viaggio. Non pensarci troppo: vale la prima impressione.</p>
+  <div class="grp"><h3>Gruppo I</h3><div id="g1"></div></div>
+  <div class="grp"><h3>Gruppo II</h3><div id="g2"></div></div>
+  <div class="row"><button class="cta" id="go2" disabled>Scopri il tuo profilo →</button><span class="hint" id="h1">Scegli un paragrafo per gruppo</span></div>
+</section>
+
+<style>
+.pass{display:grid;grid-template-columns:minmax(0,1fr) 150px;background:var(--bg);border-radius:16px;overflow:hidden;border:2px solid var(--line)}
+.pass .main{padding:clamp(18px,3vw,30px)}
+.pass .stub{border-left:2px dashed var(--line);padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--fill);color:#fff}
+.stub small{font-size:13px;opacity:.85}
+.stub b{font:800 64px/1 Archivo,sans-serif}
+.kicker{font-size:14px;color:var(--blue);font-weight:600}
+.pass h3{font-size:clamp(28px,4vw,40px);font-weight:800;margin:6px 0 4px}
+.sub{font-size:19px;color:var(--blue);font-weight:600}
+.desc{margin:16px 0 0}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.cols h4{margin:0 0 6px;font:700 14px Archivo,sans-serif;color:var(--soft)}
+.cols ul{margin:0;padding-left:18px}
+.cols li{margin-bottom:4px}
+@media(max-width:700px){.pass{grid-template-columns:1fr}.pass .stub{border-left:0;border-top:2px dashed var(--line);flex-direction:row;gap:14px}.stub b{font-size:44px}.cols{grid-template-columns:1fr}}
+</style>
+<section class="panel hide" id="p2" aria-labelledby="h2t">
+  <h2 id="h2t">Fase 2 · Il tuo profilo di viaggiatore</h2>
+  <p class="lead" id="codeLine"></p>
+  <div id="profile"></div>
+  <div class="row"><button class="cta" id="go3">Verifica il risultato →</button><button class="cta ghost" id="back1">← Cambia le scelte</button></div>
+</section>
+
+<style>
+.st{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.st .n{font:700 14px Archivo,sans-serif;color:var(--soft)}
+.dots{display:flex;gap:6px}
+.dots button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+.dots button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin:4px 0 0}
+.meter{position:sticky;bottom:0;background:var(--card);padding:14px 0 6px;margin-top:10px;border-top:2px solid var(--line)}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}
+.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.bar::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--red)}
+.mt{display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-top:6px}
+@media(max-width:640px){.st{grid-template-columns:24px minmax(0,1fr)}.dots{grid-column:1/-1;justify-content:space-between}}
+</style>
+<section class="panel hide" id="p3" aria-labelledby="h3t">
+  <h2 id="h3t">Fase 3 · Verifica e conferma</h2>
+  <p class="lead" id="p3lead"></p>
+  <div id="stmts"></div>
+  <div class="meter"><div class="bar" aria-hidden="true"><i id="fill"></i></div><div class="mt"><span id="tot">Totale: 0 / 75</span><span id="ans">0 di 15 risposte</span></div></div>
+  <div class="row"><button class="cta" id="go4" disabled>Vedi il risultato →</button><button class="cta ghost" id="back2">← Torna al profilo</button></div>
+</section>
+
+<style>
+.score{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:6px 0 14px}
+.score b{font:800 clamp(56px,9vw,80px)/1 Archivo,sans-serif;color:var(--blue)}
+.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}
+.bands div{border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--soft)}
+.bands div b{display:block;font:700 15px Archivo,sans-serif;color:var(--ink);white-space:nowrap}
+.bands div.on{border-color:var(--red);color:var(--ink)}
+.near{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px}
+.near button{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink)}
+.near button:hover{border-color:var(--blue)}
+.near button b{font-family:Archivo,sans-serif}
+.near button span{display:block;font-size:14px;color:var(--soft)}
+.other{margin-top:14px;font-size:15px}
+.other select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-left:6px}
+.tried{font-size:14px;color:var(--soft);margin-top:14px}
+@media(max-width:640px){.bands{grid-template-columns:1fr 1fr}}
+</style>
+<section class="panel hide" id="p4" aria-live="polite">
+  <h2>Il tuo risultato</h2>
+  <div id="res"></div>
+  <div class="row"><button class="cta ghost" id="restart">↺ Rifai il test da capo</button></div>
+</section>
+
+</div>
+</main>
+
+<style>
+.ctas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cc{border-radius:18px;padding:clamp(20px,3vw,32px)}
+.cc.b{background:var(--fill);color:#fff}.cc.r{background:var(--red);color:var(--onorg)}
+.cc h3{font-size:24px;font-weight:800}
+.cc p{margin:10px 0 18px;opacity:.95}
+.cc a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;background:#fff;color:#18202e;font-weight:600;text-decoration:none}
+footer{font-size:14px;color:var(--soft);text-align:center;padding:0 16px 30px}
+@media(max-width:700px){.ctas{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap ctas">
+    <div class="cc b">
+      <h3>Destinazione Ovunque</h3>
+      <p>Segui la newsletter tri-settimanale di ViaggioVero: consigli, guide pratiche e tante idee per viaggiare al meglio, a modo tuo.</p>
+      <a href="https://viaggiovero.substack.com/subscribe">Leggi Destinazione Ovunque</a>
+    </div>
+    <div class="cc r">
+      <h3>Il viaggio giusto per il tuo carattere</h3>
+      <p>Silvia, counselor Gestalt ed ex agente di viaggio: puoi leggere i suoi consigli su Questione di Impermanenza, la sua newsletter.</p>
+      <a href="https://leaverrs.substack.com/subscribe">Leggi Questione di Impermanenza</a>
+    </div>
+  </div>
+</section>
+<footer>Test ispirato all'enneagramma (TRIE e ITA di Riso e Hudson). È uno strumento di scoperta di sé, non una diagnosi. · ViaggioVero</footer>
+<div class="air"></div>
+
+<script>
+{
+const G1=[["A","Sono indipendente e sicuro di me: affronto la vita di petto. Mi pongo obiettivi chiari e faccio in modo che le cose accadano. In viaggio non aspetto che gli altri decidano, preferisco agire e lasciare il segno."],["B","Sono una persona silenziosa e mi piace stare per conto mio. Non cerco di impormi e non amo la competizione. In viaggio preferisco osservare, usare l'immaginazione e non sento il bisogno di essere attivo tutto il tempo."],["C","Sono molto responsabile e dedito agli altri. Mi sento male se non mantengo un impegno. In viaggio mi assicuro che tutti stiano bene, spesso sacrificando i miei desideri per il bene del gruppo."]];
+const G2=[["X","Ho un atteggiamento positivo e penso che tutto si risolverà. In viaggio cerco l'entusiasmo, aiuto gli altri a essere felici e condivido il mio benessere, anche se a volte trascuro i miei problemi personali."],["Y","Ho sentimenti forti e la gente nota subito se sono infelice. Desidero sapere su chi contare. In viaggio voglio regole chiare ma voglio decidere io, e se qualcosa non va, voglio che gli altri capiscano la mia emozione."],["Z","Sono logico e controllato; non amo le scene emotive. In viaggio sono efficiente, persino perfezionista, e preferisco che i sentimenti non mi distraggano dai miei obiettivi o da ciò che è importante."]];
+const MAP={CZ:1,CX:2,AZ:3,BY:4,BZ:5,CY:6,AX:7,AY:8,BX:9};
+const CODE=Object.fromEntries(Object.entries(MAP).map(([k,v])=>[v,k]));
+const T={
+1:{n:"Il Riformatore",s:"Il Viaggiatore Responsabile e Organizzato",t:"Cerca la perfezione e il significato etico nel viaggio.",d:"Per te un viaggio va fatto bene: con un piano chiaro, nel rispetto dei luoghi e delle persone che incontri. Ti piace che ogni tappa abbia un senso e ti dà soddisfazione quando tutto fila come previsto.",f:["Organizzazione impeccabile","Rispetto per culture e ambiente","Affidabilità per chi viaggia con te"],a:["Il giudice interno che si accende se qualcosa va storto","Poco spazio per ridere e rilassarti","Concediti un giorno senza programma"],m:["Giappone","Svizzera in treno","Cammino di Santiago","Viaggi di turismo responsabile"]},
+2:{n:"L'Aiutante",s:"Il Viaggiatore Generoso e Accogliente",t:"Si assicura che ogni compagno di viaggio sia felice.",d:"Viaggi soprattutto per le persone: chi è con te e chi incontri lungo la strada. Sei tu a ricordarti del compleanno della guida e a fare amicizia con i proprietari del B&B.",f:["Crei legami ovunque","Tieni unito il gruppo","Sai far sentire tutti a casa"],a:["Dimenticare i tuoi desideri","Stancarti per far contenti gli altri","Scegli almeno una tappa solo per te"],m:["Borghi del Sud Italia","Portogallo","Soggiorni in famiglia","Viaggi di gruppo tra amici"]},
+3:{n:"L'Esecutore",s:"Il Viaggiatore Efficiente e di Successo",t:"Vuole il massimo dal viaggio e ama essere ammirato.",d:"Ottimizzi tempi, percorsi e budget per vedere il meglio. Ami i viaggi che lasciano il segno e che hanno un obiettivo da raggiungere.",f:["Pianificazione rapida ed efficace","Energia per fare tanto","Ti adatti a ogni contesto"],a:["Trasformare il viaggio in una lista di cose da spuntare","Vivere per la foto da mostrare","Fermati ogni tanto solo a sentire"],m:["New York","Singapore","City break europei","Una maratona all'estero"]},
+4:{n:"L'Individualista",s:"Il Viaggiatore Ricercato ed Esteta",t:"Cerca luoghi unici, bellezza e profondità emotiva.",d:"Non ti interessano le mete di tutti: cerchi atmosfere, dettagli e luoghi che ti somigliano. Un viaggio per te è riuscito quando ti ha emozionato davvero.",f:["Occhio per la bellezza","Scopri angoli che gli altri non vedono","Vivi il viaggio in profondità"],a:["La delusione se la realtà non è come l'avevi immaginata","La malinconia del ritorno","Accogli anche il lato imperfetto dei luoghi"],m:["Lisbona","Fès e il Marocco","Kyoto","Islanda in solitaria"]},
+5:{n:"L'Investigatore",s:"Il Viaggiatore Analitico e Osservatore",t:"Studia ogni dettaglio e preferisce l'osservazione.",d:"Prima di partire sai già tutto della meta, e una volta lì vuoi capire il perché delle cose. Ti godi il viaggio osservando, leggendo, collegando i pezzi.",f:["Preparazione accurata","Curiosità e spirito critico","Autonomia totale"],a:["Restare spettatore senza partecipare","Prepararti così tanto da non lasciarti sorprendere","Prova un'esperienza con la gente del posto"],m:["Egitto e siti archeologici","Berlino e i suoi musei","Scozia","Viaggi lenti in treno"]},
+6:{n:"Il Leale",s:"Il Viaggiatore Previdente e Affidabile",t:"Pianifica tutto per evitare rischi e cerca sicurezza.",d:"Hai sempre un piano B e sai a chi rivolgerti. Sei il compagno di viaggio di cui tutti si fidano, quello che ha pensato a tutto.",f:["Previdenza e piano B","Lealtà verso chi viaggia con te","Grande capacità di lavoro"],a:["Pensare troppo a cosa potrebbe andare storto","Dubitare delle tue scelte","Lascia un piccolo spazio all'imprevisto"],m:["Austria","Scandinavia","Crociere fluviali","Tour ben organizzati con persone di fiducia"]},
+7:{n:"L'Entusiasta",s:"Il Viaggiatore Avventuroso e Spontaneo",t:"Cerca il divertimento, la varietà e l'avventura.",d:"Per te il viaggio è una festa di novità: più posti, più sapori, più esperienze. Ti riprendi in fretta dagli imprevisti e trasformi tutto in un'avventura.",f:["Energia contagiosa","Apertura al nuovo","Ti adatti a tutto"],a:["Saltare da un posto all'altro senza assaporarlo","Spendere più del previsto","Scegli meno tappe e vivile di più"],m:["Thailandia","Messico","Australia on the road","Sud-est asiatico zaino in spalla"]},
+8:{n:"Lo Sfidante",s:"Il Viaggiatore Determinato e Indipendente",t:"Prende il comando e ama le sfide difficili.",d:"Ami i viaggi che mettono alla prova: strade difficili, natura selvaggia, obiettivi ambiziosi. Prendi in mano la situazione e proteggi chi è con te.",f:["Coraggio","Capacità di guidare il gruppo","Non ti fermi davanti agli ostacoli"],a:["Imporre il tuo ritmo agli altri","Dimenticare il riposo","Concediti anche momenti morbidi"],m:["Patagonia","Trekking in Nepal","Namibia in self-drive","Kilimangiaro"]},
+9:{n:"Il Pacificatore",s:"Il Viaggiatore Sereno e Adattabile",t:"Cerca la pace, l'armonia e la calma totale.",d:"Il tuo viaggio ideale ha ritmi lenti, comodità e bellezza tranquilla. Vai d'accordo con tutti e sai goderti il momento presente.",f:["Ti adatti con facilità","Porti armonia nel gruppo","Sai goderti il presente"],a:["Seguire sempre i desideri degli altri","Rimandare le tue scelte","Di' chiaramente cosa vorresti tu"],m:["Isole greche","Toscana slow","Azzorre","Bali"]}
+};
+const S={1:["Mi considerano serio e assennato.","Cerco di essere sempre sincero e obiettivo.","Non amo gli eccessi o la stravaganza.","Ho un \"giudice interno\" molto severo.","Mi costa molto non essere perfetto.","Dovrei ridere e rilassarmi di più.","I miei ideali guidano le mie scelte.","Detesto la mancanza di valori morali negli altri.","Devo essere organizzato affinché le cose funzionino.","Sento di avere una missione superiore.","Sono molto minuzioso perché odio gli errori.","Il giusto è giusto, lo sbagliato è sbagliato.","Non mi accontento del \"va bene così\".","Sento molta responsabilità sulle mie spalle.","Mi commuove la nobiltà d'animo nelle difficoltà."],
+2:["Mi coinvolgo profondamente con i bisogni degli altri.","Sono amichevole e do confidenza facilmente.","Le persone rispondono bene alle mie attenzioni.","Sono molto premuroso e generoso.","Mi sento bene quando aiuto qualcuno.","Mi dà fastidio se non notano quanto faccio per loro.","Spesso trascuro me stesso per gli altri.","Cerco di conquistare anche le persone indifferenti.","Amo ospitare persone a casa mia.","Sono gentile, ma posso essere molto duro se serve.","Esprimo i miei sentimenti con franchezza.","Faccio di tutto per sapere come stanno i miei cari.","Mi considero un \"guaritore di cuori\".","Ho sofferto economicamente o fisicamente per aiutare altri.","Amo far sentire le persone accolte e apprezzate."],
+3:["Mi considero molto competente ed efficace.","Quando ho successo, \"brillo\" di gioia.","Cerco di presentarmi sempre sotto la luce migliore.","Metto da parte i sentimenti per andare avanti.","È fondamentale per me avere successo.","So nascondere bene le mie insicurezze.","Voglio fare buona impressione sugli altri.","Mi confronto spesso con i traguardi degli altri.","Voglio essere il migliore in quello che faccio.","A volte prendo scorciatoie per i miei obiettivi.","Se sono insicuro, divento freddo e riservato.","Mi irrita se non riconoscono la mia eccellenza.","Cambio comportamento per ottenere risultati.","Ho sempre un obiettivo chiaro in mente.","Sono un po' stakanovista: devo sempre realizzare qualcosa."],
+4:["Mi piace essere considerato enigmatico e diverso.","Rimugino a lungo sui miei sentimenti negativi.","Mi sento spesso solo anche in mezzo agli amici.","Se mi criticano, mi chiudo in me stesso.","Ho bisogno del controllo creativo sui miei progetti.","Voglio mettere il mio tocco speciale in tutto.","Sono una persona drammatica e temperamentale.","Immagino spesso situazioni che non sono accadute.","Aspetto qualcuno che mi \"salvi\" dalla monotonia.","Nelle difficoltà tendo ad arrendermi facilmente.","Perdono tutto, tranne il cattivo gusto.","Preferisco lavorare e viaggiare da solo.","Essere fedele ai miei bisogni emotivi è prioritario.","Non amo né comandare né obbedire.","Seguo sempre la mia intuizione."],
+5:["Studio i dettagli finché non capisco tutto a fondo.","Sono molto riservato e proteggo il mio mondo.","Mi sento più un osservatore invisibile che un protagonista.","I miei pensieri a volte mi sembrano folli.","Solo le informazioni corrette portano a scelte razionali.","La mia famiglia mi considera un po' eccentrico.","Preferisco osservare la follia del mondo intorno a me.","Risolvo i problemi meglio se lavoro da solo.","Chi è \"normale\" mi sembra più strano di me.","Impiego molto tempo a perfezionare i miei progetti.","Mi stupisce che il mondo funzioni con tanta ignoranza.","Sono un esperto in alcuni campi specifici.","Voglio sempre indagare il \"perché\" delle cose.","La mia mente è incredibilmente attiva.","Mi concentro così tanto da perdere la nozione del tempo."],
+6:["Diffido dell'autorità ma ne sono attratto.","Non mostro i miei sentimenti se non ai più intimi.","Temo il giudizio degli altri se sbaglio.","Mi sento più sicuro se seguo le aspettative altrui.","Voglio sempre conoscere le regole del gioco.","Mi fido molto delle mie prime impressioni.","Ho degli \"eroi\" che ammiro profondamente.","Non voglio decidere tutto, ma non voglio che decidano per me.","Sono una persona molto ansiosa e nervosa.","Diffido spesso dei motivi degli altri.","Dubito costantemente delle intenzioni altrui.","Sono un lavoratore instancabile e affidabile.","Consulto sempre le persone di cui mi fido.","Posso essere scettico e poi lasciarmi ingannare.","L'ansia è una parte costante della mia vita."],
+7:["Amo viaggiare e scoprire novità ogni giorno.","Mi piace avere l'agenda sempre piena.","Scelgo l'emozione invece della prudenza.","Penso a dieci cose contemporaneamente.","Detesto profondamente la noia.","Passo rapidamente da una relazione all'altra.","Sono il primo a provare cose nuove e rischiose.","Se un'attività non mi diverte più, smetto subito.","Ho anche un lato serio e oscuro, ma lo evito.","Amo le grandi idee, meno i dettagli pratici.","Ottengo quasi sempre quello che voglio.","Mi riprendo molto in fretta dai momenti no.","Mi distraggo e mi disperdo troppo facilmente.","Tendo a spendere più di quanto dovrei.","Amo stare con la gente, purché seguano il mio ritmo."],
+8:["Sono molto indipendente e non voglio dipendere da nessuno.","Penso che per ottenere risultati serva durezza.","Proteggo ferocemente le persone che amo.","So come spingere gli altri a ottenere risultati.","Ho poca pazienza per la debolezza e l'indecisione.","Non mi arrendo mai davanti a un ostacolo.","Sono orgoglioso di chi cresce sotto la mia guida.","Ho un lato tenero che mostro a pochissimi.","Dico sempre esattamente quello che penso.","Credo che le difficoltà rendano forti.","Mi piace sfidare gli altri a uscire dalla loro zona di comfort.","Penso che la gente sia spesso troppo sensibile.","Ho scoppi d'ira violenti ma che passano in fretta.","Amo il rischio e fare ciò che sembra impossibile.","Non voglio mai trovarmi in una posizione svantaggiata."],
+9:["La gente si sente sicura e calma vicino a me.","Sto bene sia solo che con gli altri, se c'è pace.","Cerco di non rovinare l'equilibrio della mia vita.","Amo la comodità sopra ogni altra cosa.","Cedo volentieri pur di evitare una discussione.","Non lascio che le cose mi buttino giù.","Mi accontento facilmente di quello che ho.","A volte sembro distratto perché non voglio reagire.","Posso essere molto testardo se prendo una decisione.","Sono molto più calmo della maggior parte della gente.","Bisogna accettare ciò che la vita porta.","Capisco e accolgo facilmente i punti di vista altrui.","Vedo sempre il lato positivo delle cose.","Ho una filosofia che mi conforta nelle difficoltà.","So rilassarmi e prendermela con calma ogni giorno."]};
+const BANDS=[[15,30,"Probabilmente non sei questo tipo","Le affermazioni ti somigliano poco."],[31,45,"Hai alcuni tratti di questo tipo","Ci sono punti in comune, ma non è il tuo tipo principale."],[46,60,"Componente forte","È molto probabile che questo tipo sia una parte importante di te."],[61,75,"Il tuo enneatipo principale","È molto probabile che questo sia proprio il tuo tipo."]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st={a:null,b:null,type:null,sc:{},hist:{}};
+try{const s=JSON.parse(localStorage.getItem("tv-test")||"null");if(s&&s.sc)st=s}catch(e){}
+const save=()=>{try{localStorage.setItem("tv-test",JSON.stringify(st))}catch(e){}};
+
+// compass
+const cx=150,cy=150,R=118,pts=[];
+for(let i=1;i<=9;i++){const a=(i%9)*40*Math.PI/180;pts[i]=[cx+R*Math.sin(a),cy-R*Math.cos(a)]}
+const line=(seq,close)=>seq.map((n,i)=>(i?"L":"M")+pts[n][0].toFixed(1)+" "+pts[n][1].toFixed(1)).join("")+(close?"Z":"");
+$("compass").innerHTML=`<circle cx="150" cy="150" r="${R}" fill="none" stroke="var(--line)" stroke-width="2"/>
+<circle cx="150" cy="150" r="${R+16}" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="2 7"/>
+<path d="${line([9,3,6],1)}" fill="none" stroke="var(--blue)" stroke-width="2"/>
+<path d="${line([1,4,2,8,5,7],1)}" fill="none" stroke="var(--red)" stroke-width="1.5" opacity=".7"/>
+${[1,2,3,4,5,6,7,8,9].map(n=>`<circle class="pt" data-n="${n}" cx="${pts[n][0]}" cy="${pts[n][1]}" r="17"/><text x="${pts[n][0]}" y="${pts[n][1]+5}" text-anchor="middle">${n}</text>`).join("")}`;
+const lightCompass=n=>document.querySelectorAll(".compass .pt").forEach(c=>c.classList.toggle("hit",+c.dataset.n===n));
+
+const opts=(arr,key)=>arr.map(([l,t])=>`<button class="opt" data-k="${key}" data-v="${l}" aria-pressed="${st[key]===l}"><span class="l">${l}</span><span>${esc(t)}</span></button>`).join("");
+const drawP1=()=>{$("g1").innerHTML=opts(G1,"a");$("g2").innerHTML=opts(G2,"b");const ok=st.a&&st.b;$("go2").disabled=!ok;$("h1").textContent=ok?"Codice "+st.a+st.b:"Scegli un paragrafo per gruppo"};
+document.addEventListener("click",e=>{const o=e.target.closest(".opt");if(o){st[o.dataset.k]=o.dataset.v;save();drawP1()}});
+
+const profileHTML=n=>{const p=T[n];return `<div class="pass"><div class="main"><div class="kicker">Enneatipo ${n} · codice ${CODE[n]}</div><h3>${p.n}</h3><div class="sub">${p.s}</div><p class="desc">${p.d}</p><div class="cols"><div><h4>I tuoi punti di forza</h4><ul>${p.f.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h4>A cosa fare attenzione</h4><ul>${p.a.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h4>Mete che ti somigliano</h4><ul>${p.m.map(x=>`<li>${x}</li>`).join("")}</ul></div></div></div><div class="stub"><small>Tipo</small><b>${n}</b><small>${p.n.replace(/^(Il|Lo|L')\s?/,"")}</small></div></div>`};
+
+const show=id=>{["p1","p2","p3","p4"].forEach(p=>$(p).classList.toggle("hide",p!==id));const s={p1:1,p2:2,p3:3,p4:3}[id];document.querySelectorAll("#steps li").forEach(li=>{const n=+li.dataset.s;li.className=n<s||id==="p4"?"done":n===s?"on":""});$(id).scrollIntoView({behavior:"smooth",block:"start"})};
+
+const drawP2=()=>{const n=st.type;lightCompass(n);$("codeLine").textContent=`Hai scelto ${st.a} e ${st.b}: il tuo codice è ${st.a}${st.b}. Ecco il tuo potenziale profilo.`;$("profile").innerHTML=profileHTML(n)};
+$("go2").onclick=()=>{st.type=MAP[st.a+st.b];save();drawP2();show("p2")};
+$("back1").onclick=()=>show("p1");
+
+const cur=()=>st.sc[st.type]||(st.sc[st.type]=Array(15).fill(0));
+const drawP3=()=>{const n=st.type,sc=cur();$("p3lead").innerHTML=`Leggi le 15 affermazioni del <strong>Tipo ${n} · ${esc(T[n].s)}</strong> e dai a ciascuna un voto da 1 a 5. Sopra i 45 punti il tipo è confermato.`;
+$("stmts").innerHTML=`<div class="scale"><span>1 = non vero</span><span>5 = molto vero</span></div>`+S[n].map((t,i)=>`<div class="st"><span class="n">${i+1}</span><span>${esc(t)}</span><div class="dots" role="group" aria-label="Voto affermazione ${i+1}">${[1,2,3,4,5].map(v=>`<button data-i="${i}" data-v="${v}" aria-pressed="${sc[i]===v}">${v}</button>`).join("")}</div></div>`).join("");upd()};
+const upd=()=>{const sc=cur(),tot=sc.reduce((a,b)=>a+b,0),done=sc.filter(Boolean).length;$("tot").textContent=`Totale: ${tot} / 75`;$("ans").textContent=`${done} di 15 risposte`;$("fill").style.width=(tot/75*100)+"%";$("go4").disabled=done<15};
+$("stmts").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;cur()[+b.dataset.i]=+b.dataset.v;save();b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));upd()});
+$("go3").onclick=()=>{drawP3();show("p3")};
+$("back2").onclick=()=>{drawP2();show("p2")};
+
+const neighbours=n=>{const c=CODE[n];return Object.entries(MAP).filter(([k,v])=>v!==n&&(k[0]===c[0]||k[1]===c[1])).map(([,v])=>v)};
+const drawP4=()=>{const n=st.type,tot=cur().reduce((a,b)=>a+b,0);st.hist[n]=tot;save();lightCompass(n);
+const bi=BANDS.findIndex(b=>tot>=b[0]&&tot<=b[1]);const ok=tot>45;
+let h=`<div class="score"><b>${tot}</b><span>punti su 75 · Tipo ${n} · ${esc(T[n].n)}</span></div>
+<h3 style="font-size:26px">${BANDS[bi][2]}</h3><p style="margin:8px 0 0">${BANDS[bi][3]}</p>
+<div class="bands">${BANDS.map((b,i)=>`<div class="${i===bi?"on":""}"><b>${b[0]}–${b[1]}</b>${b[2]}</div>`).join("")}</div>`;
+if(ok){h+=profileHTML(n)+`<p style="margin-top:18px">Scoprirsi è un percorso: rileggi il tuo profilo con calma e chiediti se ti rispecchia davvero, soprattutto nei viaggi che ricordi con più piacere.</p>`}
+else{const nb=neighbours(n).filter(x=>!(x in st.hist));h+=`<h3 style="font-size:22px;margin-top:8px">Proviamo un altro tipo</h3><p class="lead" style="margin-bottom:0">Succede spesso: la scelta d'istinto ci porta vicino, ma non sempre al punto giusto. Questi tipi condividono una delle due lettere che hai scelto:</p>
+<div class="near">${nb.map(x=>`<button data-t="${x}"><b>Tipo ${x} · ${esc(T[x].n)}</b><span>${esc(T[x].s)}</span></button>`).join("")}</div>
+<div class="other"><label for="any">Oppure verifica un altro tipo:</label><select id="any"><option value="">Scegli…</option>${[1,2,3,4,5,6,7,8,9].filter(x=>x!==n).map(x=>`<option value="${x}">Tipo ${x} · ${T[x].n}</option>`).join("")}</select></div>`}
+const tried=Object.entries(st.hist);if(tried.length>1){const best=tried.sort((a,b)=>b[1]-a[1]);h+=`<p class="tried">Tipi verificati finora: ${best.map(([k,v])=>`Tipo ${k} (${v})`).join(" · ")}. Il punteggio più alto è il candidato più probabile.</p>`}
+$("res").innerHTML=h;
+$("res").querySelectorAll(".near button").forEach(b=>b.onclick=()=>tryType(+b.dataset.t));
+const sel=$("any");if(sel)sel.onchange=()=>sel.value&&tryType(+sel.value)};
+const tryType=n=>{st.type=n;save();drawP3();show("p3")};
+$("go4").onclick=()=>{drawP4();show("p4")};
+$("restart").onclick=()=>{st={a:null,b:null,type:null,sc:{},hist:{}};save();lightCompass(0);drawP1();show("p1")};
+
+drawP1();if(st.type)lightCompass(st.type);
+}
+</script>
+</body>
+</html>
